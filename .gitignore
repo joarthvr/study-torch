@@ -1,0 +1,10 @@
+# ── 파이썬 ──
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ── 도구 캐시 / 에디터 ──
+.ruff_cache
+.vscode
+
+.env
