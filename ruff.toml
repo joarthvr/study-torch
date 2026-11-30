@@ -1,0 +1,10 @@
+line-length = 88
+
+[lint]
+# 기본 규칙: pycodestyle 오류 일부 + pyflakes
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    "F401", # 안 쓰는 import (경고도, 자동 삭제도 안 함)
+    "E402", # 파일 맨 위가 아닌 곳의 import
+    "E741", # l, O, I 같은 헷갈리는 변수명
+]
