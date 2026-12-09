@@ -57,7 +57,7 @@ x_train, x_test, y_train, y_test = train_test_split(
 print("train: ", x_train.tolist(), " test: ", x_test.tolist())
 # ? train:  [6, 1, 8, 3, 10, 5, 4, 7]  test:  [9, 2]  (random_state가 같으면 항상 같다)
 #! ==================================================================
-#! ★ [핵심] 방법 1: sklearn train_test_split  — 여기까지
+#! ★ [핵심] 방법 1: sklearn train_test_split
 #! ==================================================================
 
 # 텐서로 바꾼다. (N,) -> (N, 1)

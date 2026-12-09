@@ -40,7 +40,7 @@ X = torch.FloatTensor(x).unsqueeze(1)
 Y = torch.FloatTensor(y).unsqueeze(1)
 
 #! ==================================================================
-#! ★ [핵심] 방법 3: torch random_split  — 여기부터
+#! ★ [핵심] 방법 3: torch random_split
 #! x, y를 Dataset으로 묶어서 비율대로 나눈다. 결과는 Subset이라 [:]로 꺼낸다.
 #! ==================================================================
 dataset = TensorDataset(X, Y)  # x와 y를 한 묶음으로
@@ -52,7 +52,7 @@ print(len(train_ds), len(test_ds))  # 8 2
 x_train, y_train = (t.to(DEVICE) for t in train_ds[:])  # Subset -> (x, y) 텐서
 x_test, y_test = (t.to(DEVICE) for t in test_ds[:])
 #! ==================================================================
-#! ★ [핵심] 방법 3: torch random_split  — 여기까지
+#! ★ [핵심] 방법 3: torch random_split
 #! ==================================================================
 print("train: ", x_train.flatten().tolist(), " test: ", x_test.flatten().tolist())
 print(x_train.shape, x_test.shape)  # torch.Size([8, 1]) torch.Size([2, 1])

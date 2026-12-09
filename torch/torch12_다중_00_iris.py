@@ -39,9 +39,9 @@ print("torch", torch.__version__, "사용 device: ", DEVICE)
 torch.manual_seed(337)  # 가중치 초기값 고정 -> 실행할 때마다 같은 결과
 
 #! 1. 데이터 -----------------------------------------------
-datasets = load_iris()
-x = datasets.data  # (150, 4)
-y = datasets.target  # (150,)  클래스별 50개씩
+# return_X_y=True: (x, y)를 바로 받는다
+x, y = load_iris(return_X_y=True)
+# x: (150, 4)   y: (150,)  클래스별 50개씩
 
 x_train, x_test, y_train, y_test = train_test_split(
     x,
@@ -126,13 +126,13 @@ last_loss = evaluate(model, criterion, x_test, y_test)
 print(f"test loss: {last_loss:.6f}")
 
 #! ==================================================================
-#! ★ [핵심] 점수 -> 클래스 번호: argmax  — 여기부터
+#! ★ [핵심] 점수 -> 클래스 번호: argmax
 #! ==================================================================
 with torch.no_grad():
     logits = model(x_test)  # (15, 3)
 y_pred = torch.argmax(logits, dim=1)  # (15,)  행마다 가장 큰 점수의 위치
 #! ==================================================================
-#! ★ [핵심] 점수 -> 클래스 번호: argmax  — 여기까지
+#! ★ [핵심] 점수 -> 클래스 번호: argmax
 #! ==================================================================
 
 # 확률이 보고 싶을 때만 softmax를 쓴다. 한 행의 합은 1

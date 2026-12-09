@@ -40,7 +40,7 @@ X = torch.FloatTensor(x).unsqueeze(1)
 Y = torch.FloatTensor(y).unsqueeze(1)
 
 #! ==================================================================
-#! ★ [핵심] 방법 2: torch randperm  — 여기부터
+#! ★ [핵심] 방법 2: torch randperm
 #! 섞은 인덱스를 만들고, 그 인덱스로 x, y를 같이 꺼낸다.
 #! ==================================================================
 # 0 ~ 9를 무작위로 섞은 인덱스
@@ -53,7 +53,7 @@ test_idx, train_idx = idx[:n_test], idx[n_test:]
 x_train, x_test = X[train_idx].to(DEVICE), X[test_idx].to(DEVICE)
 y_train, y_test = Y[train_idx].to(DEVICE), Y[test_idx].to(DEVICE)
 #! ==================================================================
-#! ★ [핵심] 방법 2: torch randperm  — 여기까지
+#! ★ [핵심] 방법 2: torch randperm
 #! ==================================================================
 print("train: ", x_train.flatten().tolist(), " test: ", x_test.flatten().tolist())
 print(x_train.shape, x_test.shape)  # torch.Size([8, 1]) torch.Size([2, 1])
