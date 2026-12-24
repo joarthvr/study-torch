@@ -1,6 +1,11 @@
 import torch
 from torch.utils.data import DataLoader, Dataset
 
+# 22_01: 커스텀 Dataset 기본형. 데이터를 클래스 안에 직접 적는다
+#   Dataset을 상속하고 __init__, __getitem__, __len__ 3개를 만든다
+#   __getitem__(idx)   idx번째 (x, y) 한 쌍을 돌려준다
+#   __len__()          데이터 수. DataLoader가 배치 수를 계산할 때 쓴다
+
 
 # 1. 커스텀 데이터셋 만들기
 class MyDataSet(Dataset):
